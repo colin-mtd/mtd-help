@@ -261,6 +261,74 @@ export default function MTDWebsite() {
               </p>
             </div>
           </div>
+
+          <div className="text-center mt-12">
+            <a
+              href="https://www.gov.uk/guidance/sign-up-your-business-for-making-tax-digital-for-income-tax"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center bg-blue-600 hover:bg-blue-500 text-white px-8 py-4 rounded-2xl font-semibold transition shadow-lg"
+            >
+              Read Official HMRC MTD Guidance
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="py-20 bg-white">
+        <div className="max-w-5xl mx-auto px-6">
+          <div className="text-center mb-14">
+            <h2 className="text-4xl font-bold mb-6">
+              Frequently Asked Questions
+            </h2>
+
+            <p className="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
+              Here are some of the most common questions people currently have about Making Tax Digital.
+            </p>
+          </div>
+
+          <div className="space-y-6">
+            <div className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
+              <h3 className="text-2xl font-semibold mb-3">
+                When will Making Tax Digital apply?
+              </h3>
+
+              <p className="text-slate-600 leading-relaxed">
+                HMRC is gradually introducing Making Tax Digital requirements for self-employed people, landlords, and others with qualifying income over certain thresholds.
+              </p>
+            </div>
+
+            <div className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
+              <h3 className="text-2xl font-semibold mb-3">
+                Will I need accounting software?
+              </h3>
+
+              <p className="text-slate-600 leading-relaxed">
+                Many people affected by MTD will need software capable of maintaining digital records and submitting information to HMRC electronically.
+              </p>
+            </div>
+
+            <div className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
+              <h3 className="text-2xl font-semibold mb-3">
+                What if I already have an accountant?
+              </h3>
+
+              <p className="text-slate-600 leading-relaxed">
+                You may already be fully covered. However, many people are exploring additional support, software guidance, bookkeeping help, or lower-cost MTD assistance.
+              </p>
+            </div>
+
+            <div className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
+              <h3 className="text-2xl font-semibold mb-3">
+                Will quarterly submissions increase my workload?
+              </h3>
+
+              <p className="text-slate-600 leading-relaxed">
+                For many people, MTD may involve more regular record keeping and reporting. The right support and systems can help make this process much simpler.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
