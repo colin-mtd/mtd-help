@@ -1,3 +1,5 @@
+'use client'
+
 export default function MTDWebsite() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
@@ -18,13 +20,24 @@ export default function MTDWebsite() {
             </p>
 
             <div className="flex flex-wrap gap-4">
-              <button className="bg-blue-500 hover:bg-blue-400 transition px-8 py-4 rounded-2xl text-lg font-semibold shadow-xl">
+              <a
+                href="#register-interest"
+                onClick={() => {
+                  setTimeout(() => {
+                    document.getElementById('name-field')?.focus()
+                  }, 300)
+                }}
+                className="bg-blue-500 hover:bg-blue-400 transition px-8 py-4 rounded-2xl text-lg font-semibold shadow-xl inline-flex items-center"
+              >
                 Register Interest
-              </button>
+              </a>
 
-              <button className="bg-white/10 hover:bg-white/20 border border-white/20 transition px-8 py-4 rounded-2xl text-lg font-semibold">
+              <a
+                href="#learn-more-mtd"
+                className="bg-white/10 hover:bg-white/20 border border-white/20 transition px-8 py-4 rounded-2xl text-lg font-semibold inline-flex items-center"
+              >
                 Learn About MTD
-              </button>
+              </a>
             </div>
 
             <div className="mt-10 flex flex-wrap gap-6 text-slate-300 text-sm">
@@ -36,60 +49,73 @@ export default function MTDWebsite() {
           </div>
 
           <div>
-            <div className="bg-white text-slate-900 rounded-3xl p-8 shadow-2xl">
+            <div
+              id="register-interest"
+              className="bg-white text-slate-900 rounded-3xl p-8 shadow-2xl"
+            >
               <h2 className="text-2xl font-bold mb-6">
                 Register Your Interest
               </h2>
 
               <form 
-              action="https://formspree.io/f/mgodbgwv"
-              method="POST"
-              className="space-y-4"
+                action="https://formspree.io/f/mgodbgwv"
+                method="POST"
+                className="space-y-4"
               >
                 <input
-                  type="text"
+                  id="name-field"
                   name="name"
+                  autoFocus
+                  type="text"
                   placeholder="Your Name"
                   className="w-full border border-slate-300 rounded-xl px-4 py-3"
                 />
 
                 <input
-                  type="email"
                   name="email"
+                  type="email"
                   placeholder="Email Address"
                   className="w-full border border-slate-300 rounded-xl px-4 py-3"
                 />
 
                 <input
-                  type="text"
                   name="occupation"
+                  type="text"
                   placeholder="Occupation or Income Type (e.g. Electrician, Landlord, Freelancer)"
                   className="w-full border border-slate-300 rounded-xl px-4 py-3"
                 />
 
-                <select name="income" className="w-full border border-slate-300 rounded-xl px-4 py-3 text-slate-600">
-                  <option value="">Estimated Annual Income</option>
-                  <option value="20-50">£20k - £50k</option>
-                  <option value="50-75">£50k - £75k</option>
-                  <option value="75-100">£75k - £100k</option>
-                  <option value="100-plus">£100k+</option>
+                <select
+                  name="income"
+                  className="w-full border border-slate-300 rounded-xl px-4 py-3 text-slate-600">
+                  <option>Estimated Annual Income</option>
+                  <option>£20k - £50k</option>
+                  <option>£50k - £75k</option>
+                  <option>£75k - £100k</option>
+                  <option>£100k+</option>
                 </select>
 
                 <textarea
-                  name="concerns"
+                  name="message"
                   placeholder="What concerns you most about MTD?"
                   rows={4}
                   className="w-full border border-slate-300 rounded-xl px-4 py-3"
                 />
 
-                <button className="w-full bg-blue-600 hover:bg-blue-500 transition text-white py-4 rounded-xl font-semibold text-lg" type="submit">
+                <button className="w-full bg-blue-600 hover:bg-blue-500 transition text-white py-4 rounded-xl font-semibold text-lg">
                   Submit Interest Form
                 </button>
               </form>
 
-              <p className="text-sm text-slate-500 mt-4">
-                No phone calls required. Simply register your interest and we’ll keep you updated as our MTD support service launches.
-              </p>
+              <div className="text-sm text-slate-500 mt-4 space-y-2">
+                <p>
+                  No phone calls required. Simply register your interest and we’ll keep you updated as our MTD support service launches.
+                </p>
+
+                <p className="text-base font-medium text-slate-700">
+                  Prefer to email instead? Contact us directly at <a href="mailto:hello@mtd.help" className="text-blue-700 font-semibold hover:underline">hello@mtd.help</a>
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -191,6 +217,90 @@ export default function MTDWebsite() {
         </div>
       </section>
 
+      {/* Learn More About MTD */}
+      <section id="learn-more-mtd" className="py-20 bg-white">
+        <div className="max-w-5xl mx-auto px-6">
+          <div className="text-center mb-14">
+            <h2 className="text-4xl font-bold mb-6">
+              Learn More About Making Tax Digital
+            </h2>
+
+            <p className="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
+              Making Tax Digital (MTD) is HMRC’s move towards a more digital tax system. Many landlords, sole traders, and self-employed people will soon need to keep digital records and submit updates to HMRC more regularly.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="bg-slate-50 rounded-3xl p-8 border border-slate-200">
+              <h3 className="text-2xl font-semibold mb-4">
+                What Is MTD?
+              </h3>
+
+              <p className="text-slate-600 leading-relaxed">
+                Making Tax Digital is a government initiative designed to modernise the UK tax system by requiring digital record keeping and more frequent submissions.
+              </p>
+            </div>
+
+            <div className="bg-slate-50 rounded-3xl p-8 border border-slate-200">
+              <h3 className="text-2xl font-semibold mb-4">
+                Who Will Be Affected?
+              </h3>
+
+              <p className="text-slate-600 leading-relaxed">
+                MTD will affect many landlords, self-employed people, sole traders, and higher earners who currently complete self-assessment tax returns.
+              </p>
+            </div>
+
+            <div className="bg-slate-50 rounded-3xl p-8 border border-slate-200">
+              <h3 className="text-2xl font-semibold mb-4">
+                How We Can Help
+              </h3>
+
+              <p className="text-slate-600 leading-relaxed">
+                We aim to provide affordable, simple support to help people understand their obligations, stay compliant, and reduce stress.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* About Us */}
+      <section className="py-20 bg-slate-100">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="text-center mb-14">
+            <h2 className="text-4xl font-bold mb-6">
+              About Us
+            </h2>
+
+            <p className="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
+              MTD.help is being developed by experienced professionals with backgrounds in business, finance, taxation, and customer support.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-10">
+            <div className="bg-white rounded-3xl p-8 shadow-lg">
+              <h3 className="text-2xl font-bold mb-4">
+                Colin
+              </h3>
+
+              <p className="text-slate-600 leading-relaxed">
+                Add your personal biography here. This is a great place to explain your background, business experience, customer service approach, and why you decided to launch MTD.help.
+              </p>
+            </div>
+
+            <div className="bg-white rounded-3xl p-8 shadow-lg">
+              <h3 className="text-2xl font-bold mb-4">
+                Accountant Partner
+              </h3>
+
+              <p className="text-slate-600 leading-relaxed">
+                Add your accountant partner biography here. You could include their qualifications, years of experience, areas of expertise, and experience helping individuals and businesses with tax matters.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="py-24 bg-slate-900 text-white">
         <div className="max-w-4xl mx-auto px-6 text-center">
@@ -202,9 +312,17 @@ export default function MTDWebsite() {
             Register your interest today and be among the first to hear when our MTD support service officially launches.
           </p>
 
-          <button className="bg-blue-500 hover:bg-blue-400 transition px-10 py-5 rounded-2xl text-xl font-semibold shadow-2xl">
+          <a
+            href="#register-interest"
+            onClick={() => {
+              setTimeout(() => {
+                document.getElementById('name-field')?.focus()
+              }, 300)
+            }}
+            className="bg-blue-500 hover:bg-blue-400 transition px-10 py-5 rounded-2xl text-xl font-semibold shadow-2xl inline-flex items-center"
+          >
             Register Interest Today
-          </button>
+          </a>
         </div>
       </section>
 
